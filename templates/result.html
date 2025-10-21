@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk Result</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Estimated Pre‑Takeoff Risk</h1>
+    {% if prob is not none %}
+      <div class="card">
+        <div class="prob">Probability: {{ '%.4f' % prob }}</div>
+        <div class="bucket {{ bucket|lower }}">Risk bucket: <strong>{{ bucket }}</strong></div>
+      </div>
+    {% else %}
+      <div class="card warn">No probability because the model is not loaded.</div>
+    {% endif %}
+
+    {% if msg %}
+      <p class="warn">{{ msg }}</p>
+    {% endif %}
+
+    <h2>Inputs</h2>
+    <pre class="code">{{ features | tojson(indent=2) }}</pre>
+
+    <a class="button" href="/">Back</a>
+  </div>
+</body>
+</html>
